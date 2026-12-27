@@ -1,0 +1,5 @@
+packages:
+  - "."
+
+# jsdom 是 CommonJS 包，使用 Node 默认模块解析时需要扁平化的测试依赖。
+nodeLinker: hoisted

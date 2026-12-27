@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>创作者工作台 · 声浪 SOUNDWAVE</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/shared.css">
+  <link rel="stylesheet" href="/css/admin.css?v=20261217w">
+  <script type="module" src="/js/admin.js?v=20261217w"></script>
+</head>
+<body class="studio-body">
+  <a class="skip-link" href="#studio-main">跳到主要内容</a>
+
+  <div class="studio-loading" id="studio-loading">
+    <div class="studio-loading__mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44" width="52" height="52">
+        <rect width="44" height="44" rx="13" fill="#d8ff3e"/>
+        <path d="M8 15c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M8 22c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M8 29c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" opacity=".4"/>
+      </svg>
+    </div>
+    <p>正在打开创作者工作台<span>···</span></p>
+  </div>
+
+  <div class="studio-shell" id="admin-app" hidden>
+    <aside class="studio-sidebar" id="studio-sidebar" aria-label="工作台导航">
+      <button class="studio-sidebar__close" id="studio-sidebar-close" type="button" aria-label="关闭导航">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <a class="brand brand--light studio-brand" href="/" aria-label="声浪 SOUNDWAVE">
+        <span class="brand__word"><strong>声浪</strong><small>SOUNDWAVE</small></span>
+      </a>
+      <div class="studio-tag"><span>创作者工作台</span><small>STUDIO / 2026</small></div>
+
+      <nav class="studio-nav" id="studio-nav" aria-label="工作台功能">
+        <button class="studio-nav__item is-active" type="button" data-tab="overview" aria-current="page">
+          <span class="studio-nav__num">01</span><span class="studio-nav__label">总览<small>OVERVIEW</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="candidates">
+          <span class="studio-nav__num">02</span><span class="studio-nav__label">候选专辑<small>ALBUMS</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="polls">
+          <span class="studio-nav__num">03</span><span class="studio-nav__label">投票管理<small>POLLS</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="results">
+          <span class="studio-nav__num">04</span><span class="studio-nav__label">实时结果<small>RESULTS</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="ballots">
+          <span class="studio-nav__num">05</span><span class="studio-nav__label">选票明细<small>BALLOTS</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="copy">
+          <span class="studio-nav__num">06</span><span class="studio-nav__label">内容速编<small>QUICK EDIT</small></span>
+        </button>
+        <button class="studio-nav__item" type="button" data-tab="submissions">
+          <span class="studio-nav__num">07</span><span class="studio-nav__label">投稿审核<small>SUBMISSIONS</small></span>
+        </button>
+      </nav>
+
+      <div class="studio-sidebar__note">
+        <span class="studio-sidebar__note-dot" aria-hidden="true"></span>
+        <p>真实的声音，<br>值得被认真记录。</p>
+        <small>PUBLIC VOTE · OPEN DATA</small>
+      </div>
+
+      <div class="studio-sidebar__bottom">
+        <a class="studio-back" href="/">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          返回投票首页
+        </a>
+        <div class="studio-user-mini" id="studio-user-mini"></div>
+      </div>
+    </aside>
+
+    <div class="studio-overlay" id="studio-overlay" hidden></div>
+
+    <div class="studio-workspace">
+      <header class="studio-topbar">
+        <div class="studio-topbar__left">
+          <button class="studio-menu-btn" id="studio-menu-btn" type="button" aria-label="打开导航" aria-controls="studio-sidebar" aria-expanded="false">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="studio-breadcrumb">
+            <span>创作者工作台</span><i>/</i><strong id="studio-crumb">总览</strong>
+          </div>
+        </div>
+        <div class="studio-topbar__right">
+          <div class="studio-poll-select-wrap">
+            <label class="sr-only" for="poll-switcher">当前管理的投票</label>
+            <select id="poll-switcher" aria-label="切换当前管理的投票"></select>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <button class="btn btn--ink btn--sm" id="studio-new-poll" type="button"><span aria-hidden="true">＋</span> 新建投票</button>
+        </div>
+      </header>
+
+      <main class="studio-main" id="studio-main" tabindex="-1">
+        <div id="studio-content" class="studio-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <section class="studio-gate" id="studio-forbidden" hidden>
+    <div class="studio-gate__panel">
+      <span class="studio-gate__code">403 / CREATOR ONLY</span>
+      <h1>这里是<br>创作者工作台。</h1>
+      <p>当前账号是一个<strong>参与者（听审）账号</strong>：<span id="forbidden-user"></span>。参与者可以投票和查看实时榜单，但没有发布或管理投票的权限。</p>
+      <div class="studio-gate__actions">
+        <button class="btn btn--signal btn--lg" id="forbidden-switch" type="button">退出并切换创作者账号 <span aria-hidden="true">→</span></button>
+        <a class="btn btn--outline btn--lg" href="/">返回投票首页</a>
+      </div>
+      <p class="studio-gate__hint">角色权限由服务端校验；普通账号无法通过链接直接进入工作台。</p>
+    </div>
+  </section>
+
+  <!-- 候选专辑编辑器 -->
+  <dialog class="studio-dialog studio-drawer" id="candidate-dialog" aria-labelledby="candidate-dialog-title">
+    <div class="drawer-panel">
+      <header class="drawer-head">
+        <div>
+          <span class="kicker">ALBUM EDITOR</span>
+          <h2 id="candidate-dialog-title">添加候选专辑</h2>
+          <p id="candidate-dialog-sub">完善专辑资料，让它以最好的样子出现在听审面前。</p>
+        </div>
+        <button class="icon-btn drawer-close" type="button" data-close-drawer aria-label="关闭专辑编辑器">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form id="candidate-form" novalidate>
+        <div class="drawer-scroll">
+          <div id="candidate-lock-note" class="inline-note" hidden></div>
+          <div class="drawer-grid">
+            <div class="drawer-fields">
+              <div class="field">
+                <label for="candidate-title">专辑名称 <span class="req">*</span></label>
+                <input id="candidate-title" type="text" maxlength="80" placeholder="例如：夜航西飞" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="candidate-artist">音乐人 / 乐队 <span class="req">*</span></label>
+                <input id="candidate-artist" type="text" maxlength="80" placeholder="例如：野渡" autocomplete="off">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="candidate-release">发行日期</label>
+                  <input id="candidate-release" type="date">
+                </div>
+                <div class="field">
+                  <label for="candidate-accent">自动封面配色</label>
+                  <select id="candidate-accent"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="candidate-tags">风格标签</label>
+                <input id="candidate-tags" type="text" maxlength="60" placeholder="独立摇滚, 后朋克（最多 3 个）" autocomplete="off">
+                <p class="field-hint">用逗号分隔，最多 3 个，每个不超过 16 个字。</p>
+              </div>
+              <div class="field">
+          <label for="candidate-description">专辑介绍</label>
+          <textarea id="candidate-description" maxlength="3000" placeholder="用一两句话介绍这张专辑的声音与故事…"></textarea>
+          <div class="char-count"><span id="candidate-desc-count">0</span> / 3000</div>
+              </div>
+              <div class="field">
+                <label for="candidate-listen">试听或详情链接 <small>可选</small></label>
+                <input id="candidate-listen" type="url" maxlength="500" placeholder="https://…" autocomplete="off">
+                <p class="field-hint">需以 http:// 或 https:// 开头。</p>
+              </div>
+            </div>
+
+            <div class="drawer-cover">
+              <div class="cover-preview" id="candidate-cover-preview-wrap">
+                <img id="candidate-cover-preview" src="/assets/cover-placeholder.svg" alt="候选专辑封面预览" width="1000" height="1000">
+                <span class="cover-preview__tag">封面预览</span>
+              </div>
+              <div class="cover-actions">
+                <button class="btn btn--outline btn--sm" id="candidate-upload-btn" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+                  上传封面
+                </button>
+                <button class="text-btn" id="candidate-clear-cover" type="button" hidden>恢复自动封面</button>
+                <input id="candidate-cover-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+              <p class="field-hint">不上传时，系统会按所选配色与样式生成原创封面。上传图片将居中裁成 1:1，并压缩为 WebP。</p>
+              <div class="variant-row">
+                <button class="btn btn--outline btn--sm" id="candidate-shuffle-variant" type="button">换一张自动封面 ↻</button>
+                <span id="candidate-variant-label">自动样式 1 / 8</span>
+              </div>
+              <div class="cover-drop-note">也可以把 JPG / PNG / WebP 拖到封面上</div>
+            </div>
+          </div>
+          <p class="form-error" id="candidate-error" role="alert" hidden></p>
+        </div>
+        <footer class="drawer-foot">
+          <button class="btn btn--outline" type="button" data-close-drawer>取消</button>
+          <button class="btn btn--signal" id="candidate-save" type="submit"><span class="drawer-foot__label">保存候选专辑</span></button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 投票设置 -->
+  <dialog class="studio-dialog studio-center-dialog" id="poll-dialog" aria-labelledby="poll-dialog-title">
+    <div class="center-panel poll-panel">
+      <header class="drawer-head">
+        <div>
+          <span class="kicker">POLL SETTINGS</span>
+          <h2 id="poll-dialog-title">新建投票</h2>
+          <p id="poll-dialog-sub">设置投票主题、周期与计分方式。</p>
+        </div>
+        <button class="icon-btn drawer-close" type="button" data-close-drawer aria-label="关闭投票设置">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form id="poll-form" novalidate>
+        <div class="poll-form-scroll">
+          <div class="field">
+            <label for="poll-title">投票标题 <span class="req">*</span></label>
+            <input id="poll-title" type="text" maxlength="100" placeholder="例如：2026 中国摇滚年度专辑 · 大众听审" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="poll-subtitle">一句话副标题</label>
+            <input id="poll-subtitle" type="text" maxlength="120" placeholder="例如：把年度唱片，交给每一双耳朵。" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="poll-description">投票说明</label>
+            <textarea id="poll-description" maxlength="2000" placeholder="向听审介绍这场投票的背景、范围与期待…"></textarea>
+            <div class="char-count"><span id="poll-desc-count">0</span> / 2000</div>
+          </div>
+          <div class="field">
+            <label for="poll-notice">前台公告 <small>可选</small></label>
+            <textarea id="poll-notice" class="textarea-short" maxlength="320" placeholder="例如：候选名单更新说明、主办方声明…"></textarea>
+            <div class="char-count"><span id="poll-notice-count">0</span> / 320</div>
+          </div>
+          <div class="field">
+            <span class="field-label">计分方式</span>
+            <div class="rule-picker" id="poll-rule-picker">
+              <label class="rule-option">
+                <input type="radio" name="poll-rule" value="ranked" checked>
+                <span><strong>排序制</strong><small>每位听审选 1–3 张并排序<br>第一 +5 · 第二 +3 · 第三 +1 声量</small></span>
+              </label>
+              <label class="rule-option">
+                <input type="radio" name="poll-rule" value="single">
+                <span><strong>单选制</strong><small>每位听审只选 1 张<br>每张选票计 1 声量</small></span>
+              </label>
+            </div>
+            <p class="field-hint" id="poll-rule-locked-note" hidden>这场投票已有选票，为保证计票一致，计分方式不可再更改。</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="poll-start">开始时间 <span class="req">*</span></label>
+              <input id="poll-start" type="datetime-local">
+            </div>
+            <div class="field">
+              <label for="poll-end">结束时间 <span class="req">*</span></label>
+              <input id="poll-end" type="datetime-local">
+            </div>
+          </div>
+          <p class="field-hint timezone-hint">以上时间均按北京时间（UTC+8）计算与显示。</p>
+          <div class="field">
+            <label for="poll-status">投票状态</label>
+            <select id="poll-status">
+              <option value="draft">草稿 · 暂不公开候选内容</option>
+              <option value="open">开放投票 · 到达开始时间后自动生效</option>
+              <option value="closed">提前结束 · 保留最终榜单</option>
+            </select>
+          </div>
+          <p class="form-error" id="poll-error" role="alert" hidden></p>
+        </div>
+        <footer class="drawer-foot">
+          <button class="btn btn--outline" type="button" data-close-drawer>取消</button>
+          <button class="btn btn--signal" id="poll-submit" type="submit"><span>创建投票</span></button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 二次确认 -->
+  <dialog class="studio-dialog studio-center-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <div class="center-panel confirm-panel" id="confirm-panel">
+      <div class="confirm-mark" aria-hidden="true">!</div>
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button class="btn btn--outline" id="confirm-cancel" type="button">取消</button>
+        <button class="btn btn--ink" id="confirm-ok" type="button">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

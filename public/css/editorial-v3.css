@@ -1,0 +1,287 @@
+/* 声浪 SOUNDWAVE · 编辑设计 03：封面 / 听审目录
+   主页只留下奖项介绍和进入按钮；候选人、榜单、听审手记都从目录进入。 */
+
+/* ── 主页是“封面”；其他内容是一页页可翻阅的章节 ───────────── */
+.home-body .hero,
+.home-body .albums,
+.home-body .results,
+.home-body .method {
+  display: none;
+}
+
+.home-body[data-view="cover"] .hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100dvh - var(--header-h));
+  padding: clamp(40px, 4.5vw, 64px) 0 clamp(36px, 4.5vw, 64px);
+}
+
+.home-body[data-view="cover"] .hero__grid {
+  flex: 0 0 auto;
+  padding-bottom: 0;
+}
+
+.home-body[data-view="cover"] .hero__bottom {
+  display: none;
+}
+
+.home-body[data-view="cover"] .hero__art {
+  align-self: center;
+}
+
+.home-body[data-view="albums"] .albums,
+.home-body[data-view="rankings"] .results,
+.home-body[data-view="method"] .method {
+  display: block;
+}
+
+.home-body[data-view="rankings"] {
+  background: #181611;
+}
+
+.home-body .cta-band,
+.home-body .site-footer {
+  display: none !important;
+}
+
+/* 进入某一章节后，给页首留出足够的空气，并让主标题仍有焦点。 */
+.home-body[data-view="albums"] .albums,
+.home-body[data-view="method"] .method {
+  padding-top: clamp(58px, 6.5vw, 96px);
+  padding-bottom: clamp(70px, 8vw, 120px);
+}
+
+.home-body[data-view="rankings"] .results {
+  padding-top: clamp(58px, 6.5vw, 96px);
+  padding-bottom: clamp(70px, 8vw, 120px);
+}
+
+/* ── 封面：奖项介绍是私语，不是数据面板 ─────────────────── */
+.hero__about {
+  max-width: 520px;
+  margin-top: 17px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 2.05;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+
+.hero__poll-name {
+  margin-top: 8px;
+}
+
+.hero__cover-hint {
+  margin-top: -4px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+/* 封面跟随指针轻微转向，鼠标离开后回正；触摸设备直接点开目录。 */
+.hero-cover {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  will-change: transform;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.hero-cover.is-tilting {
+  transition: transform 0.08s linear, box-shadow 0.35s ease;
+}
+
+.hero-cover:hover {
+  box-shadow: 0 38px 78px -28px rgba(23, 21, 18, 0.5);
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
+}
+
+.hero-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(400px circle at var(--glow-x) var(--glow-y), rgba(255, 255, 255, 0.24), transparent 54%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.hero-cover.is-tilting::after {
+  opacity: 0.52;
+}
+
+/* ── 目录：六行大标题，像一本刊物的目录页 ───────────────── */
+.index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1180px;
+  margin: 0 auto clamp(14px, 2.2vh, 24px);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.index-head p {
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.mobile-nav a {
+  padding-top: clamp(8px, 1.55vh, 16px);
+  padding-bottom: clamp(8px, 1.55vh, 16px);
+  font-size: clamp(32px, 4.65vw, 62px);
+  line-height: 1.1;
+}
+
+.mobile-nav a small {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav a::after {
+  margin-left: 16px;
+}
+
+.mobile-nav a.is-active {
+  color: var(--signal-deep);
+}
+
+.mobile-nav a.is-active small,
+.mobile-nav a:hover small {
+  color: var(--signal-deep);
+}
+
+.index-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  max-width: 1180px;
+  margin: clamp(20px, 3.4vh, 34px) auto 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.index-foot .text-btn {
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.index-foot .text-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .home-body[data-view="cover"] .hero {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__about {
+    max-width: none;
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.95;
+  }
+
+  .hero__cover-hint {
+    margin-top: -5px;
+    font-size: 7px;
+  }
+
+  .home-body[data-view="cover"] .hero {
+    min-height: calc(100dvh - var(--header-h));
+    padding-top: 34px;
+    padding-bottom: 40px;
+  }
+
+  .index-head {
+    margin-bottom: 12px;
+    font-size: 8px;
+  }
+
+  .index-head p {
+    font-size: 10px;
+  }
+
+  .mobile-nav a {
+    gap: 12px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    font-size: clamp(30px, 8.8vw, 40px);
+  }
+
+  .mobile-nav a small {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+  }
+
+  .mobile-nav a::after {
+    margin-left: 10px;
+  }
+
+  .index-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    font-size: 7px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 400px) {
+  .mobile-nav a small {
+    display: none;
+  }
+
+  .mobile-nav a::after {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cover,
+  .hero-cover:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .hero-cover::after {
+    display: none;
+  }
+}

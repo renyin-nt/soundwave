@@ -1,0 +1,17 @@
+{
+  "name": "soundwave-vote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "声浪 SOUNDWAVE · 2026 中国摇滚年度专辑大众听审",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.mjs && node tests/submissions.test.mjs && node tests/dom-home.test.mjs && node tests/dom-admin.test.mjs && node --test-force-exit tests/dom-awards.test.mjs && node --test-force-exit tests/dom-submissions.test.mjs && node tests/smtp.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

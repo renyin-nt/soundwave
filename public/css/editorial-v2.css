@@ -1,0 +1,815 @@
+/* 声浪 SOUNDWAVE · 编辑设计 02：封面故事 / 交互式唱片目录
+   这一层改的是“阅读方式”：导航收进目录、候选专辑改为可翻阅的名单、
+   悬停或键盘聚焦时在右侧显影封面。 */
+
+:root {
+  --header-h: 79px;
+  --index-paper: #fbf8f2;
+}
+
+/* ── 导航：桌面端也不再铺开菜单，只留「目录」入口 ─────────── */
+.desktop-nav,
+.nav-auth {
+  display: none;
+}
+
+.nav-wrap {
+  justify-content: space-between;
+}
+
+.nav-right {
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: auto;
+  height: 42px;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.menu-toggle::after {
+  content: "目录 / INDEX";
+  white-space: nowrap;
+}
+
+.menu-toggle[aria-expanded="true"]::after {
+  content: "关闭 / CLOSE";
+}
+
+.menu-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.menu-toggle:hover {
+  color: var(--signal-deep);
+}
+
+body:has(#mobile-menu:not([hidden])) {
+  overflow: hidden;
+}
+
+/* 复用页面原有的移动菜单，把它放大成全屏的「目录」覆盖层。 */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--header-h));
+  max-height: none;
+  padding: clamp(22px, 4vh, 44px) var(--gutter) calc(40px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-bottom: 0;
+  background: var(--index-paper);
+  box-shadow: none;
+  animation: index-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes index-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-nav {
+  gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 2.4vw, 30px);
+  padding: clamp(11px, 2.1vh, 22px) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5.3vw, 72px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.mobile-nav a::after {
+  content: "↗";
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 0.32em;
+  font-weight: 400;
+  letter-spacing: 0;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.mobile-nav a:hover {
+  color: var(--signal-deep);
+  transform: translateX(8px);
+}
+
+.mobile-nav a:hover::after {
+  color: var(--signal-deep);
+  transform: translate(4px, -4px);
+}
+
+.mobile-nav a span {
+  flex: 0 0 auto;
+  width: clamp(18px, 2.2vw, 30px);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.mobile-auth {
+  max-width: 1180px;
+  margin: clamp(22px, 4vh, 38px) auto 0;
+}
+
+.mobile-guest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.mobile-guest .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+.mobile-account {
+  gap: 0;
+  max-width: 420px;
+}
+
+.mobile-account__head {
+  margin-bottom: 12px;
+}
+
+.mobile-account__head strong {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.mobile-account__head small {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.mobile-account > button,
+.mobile-account > a {
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.mobile-account > button:hover,
+.mobile-account > a:hover {
+  color: var(--signal-deep);
+}
+
+/* ── 首屏：把“刊号”放大成一层安静的水印 ───────────────── */
+.hero {
+  isolation: isolate;
+}
+
+.hero__backword {
+  display: block;
+  position: absolute;
+  right: auto;
+  bottom: -0.17em;
+  left: -0.055em;
+  z-index: -1;
+  color: rgba(23, 21, 18, 0.036);
+  font-family: var(--font-serif);
+  font-size: clamp(290px, 44vw, 700px);
+  font-weight: 500;
+  line-height: 0.72;
+  letter-spacing: -0.1em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero::before {
+  content: "SCROLL TO EXPLORE · 向下翻阅";
+  position: absolute;
+  right: 16px;
+  bottom: 116px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+.hero__trust {
+  display: none;
+}
+
+.hero__actions .btn--ghost-light {
+  min-height: 44px;
+  padding: 0 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 5px;
+}
+
+.hero__actions .btn--ghost-light:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+  transform: none;
+}
+
+.hero__lede {
+  max-width: 380px;
+}
+
+/* ── 候选专辑：从卡片墙改成一张带大图预览的唱片目录 ───────── */
+.albums {
+  padding-bottom: clamp(62px, 6.5vw, 96px);
+}
+
+.section-head h2 em {
+  display: block;
+  margin-top: 11px;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.section-head__side p {
+  max-width: 400px;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  line-height: 1.95;
+}
+
+.section-head__meta {
+  margin-top: 15px;
+}
+
+.album-roster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(260px, 0.72fr);
+  column-gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+
+.album-grid {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.album-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 23px 0 25px;
+  border-top: 1px solid var(--line);
+  transition: background-color 0.25s ease;
+}
+
+.album-card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* 桌面端不显示封面缩略图：它在右侧的预览框里，随着指针显影。 */
+.album-cover {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  cursor: pointer;
+  transform: none;
+  transition: none;
+}
+
+.album-cover:hover {
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.album-cover img,
+.album-cover__hover,
+.album-cover__shine {
+  display: none;
+}
+
+.album-cover .album-index {
+  position: static;
+  display: block;
+  padding: 4px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.album-cover .album-picked {
+  position: static;
+  display: inline-flex;
+  width: max-content;
+  margin-top: 8px;
+  padding: 2px 5px;
+  border-radius: 1px;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.album-card.is-preview .album-cover .album-index,
+.album-card:hover .album-cover .album-index,
+.album-card:focus-within .album-cover .album-index {
+  color: var(--signal-deep);
+}
+
+.album-card .album-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "artist foot"
+    "title foot"
+    "tags foot";
+  column-gap: 24px;
+  align-items: end;
+  padding: 0;
+}
+
+.album-artist {
+  grid-area: artist;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.album-artist::before {
+  width: 14px;
+  height: 1px;
+  background: var(--signal);
+}
+
+.album-name {
+  grid-area: title;
+  width: fit-content;
+  margin: 7px 0 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.35vw, 49px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: left;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.album-card:hover .album-name,
+.album-card.is-preview .album-name,
+.album-card:focus-within .album-name {
+  color: var(--signal-deep);
+  transform: translateX(7px);
+}
+
+.album-tags {
+  grid-area: tags;
+  gap: 7px;
+  margin: 8px 0 0;
+}
+
+.album-tag {
+  color: var(--ink-faint);
+}
+
+.album-desc {
+  display: none;
+}
+
+.album-foot {
+  grid-area: foot;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.album-score {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.album-score i {
+  width: 4px;
+  height: 4px;
+  background: var(--signal);
+}
+
+.roster-preview {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.roster-preview[hidden] {
+  display: none !important;
+}
+
+.roster-preview__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-deep);
+  box-shadow: 0 26px 58px -30px rgba(23, 21, 18, 0.34);
+}
+
+.roster-preview__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(251, 248, 242, 0.12);
+  pointer-events: none;
+}
+
+.roster-preview__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease;
+}
+
+.roster-preview:hover .roster-preview__frame img {
+  transform: scale(1.018);
+}
+
+.roster-preview__caption {
+  min-height: 1.7em;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+.album-empty {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 手机端：右侧预览收起，把封面缩略图放回每一行。 */
+@media (max-width: 980px) {
+  .roster-preview {
+    display: none !important;
+  }
+
+  .album-roster {
+    display: block;
+  }
+
+  .album-card {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 15px;
+    padding: 18px 0 20px;
+  }
+
+  .album-cover {
+    display: block;
+    width: 78px;
+    height: 78px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-deep);
+  }
+
+  .album-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .album-cover .album-index {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 2px 4px;
+    border-radius: 1px;
+    background: rgba(251, 248, 242, 0.92);
+    color: var(--ink);
+    font-size: 8px;
+  }
+
+  .album-cover .album-picked {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    margin: 0;
+    padding: 2px 4px;
+    font-size: 7px;
+  }
+
+  .album-card .album-meta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "artist foot"
+      "title foot"
+      "tags tags";
+    column-gap: 12px;
+  }
+
+  .album-name {
+    width: auto;
+    margin-top: 4px;
+    font-size: clamp(24px, 5.2vw, 32px);
+  }
+
+  .album-card:hover .album-name,
+  .album-card.is-preview .album-name,
+  .album-card:focus-within .album-name {
+    transform: none;
+  }
+
+  .album-tags {
+    margin-top: 6px;
+  }
+
+  .album-foot {
+    gap: 3px;
+    font-size: 8px;
+  }
+
+  .album-score {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 69px;
+  }
+
+  .menu-toggle {
+    height: 40px;
+    padding-left: 12px;
+    font-size: 8px;
+  }
+
+  .hero__backword {
+    bottom: -0.12em;
+    font-size: clamp(270px, 86vw, 430px);
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero__lede {
+    max-width: 300px;
+  }
+
+  .section-head h2 em {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .album-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 13px;
+    padding: 16px 0 18px;
+  }
+
+  .album-cover {
+    width: 68px;
+    height: 68px;
+  }
+
+  .album-name {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .album-tags {
+    gap: 5px;
+  }
+
+  .album-tag {
+    font-size: 8px;
+  }
+
+  .album-tag + .album-tag::before {
+    margin-right: 5px;
+  }
+
+  .mobile-menu {
+    padding-top: 20px;
+  }
+
+  .mobile-nav a {
+    font-size: clamp(34px, 10vw, 48px);
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .mobile-nav a::after {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .album-card {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .album-cover {
+    width: 60px;
+    height: 60px;
+  }
+
+  .album-name {
+    font-size: 20px;
+  }
+}
+
+/* ── 实时榜单：更安静，少一点“说明会”的感觉 ─────────────── */
+.results__intro h2 {
+  max-width: 8.5em;
+  font-size: clamp(30px, 3.2vw, 43px);
+  font-weight: 500;
+}
+
+.results__text {
+  max-width: 330px;
+  font-size: 11.5px;
+}
+
+.results__rule {
+  max-width: 330px;
+  font-size: 9px;
+}
+
+.results__total-main strong {
+  font-size: 54px;
+}
+
+/* ── 听审说明：像唱片内页的短札记，不再用图标卡片 ───────── */
+.method__head h2 {
+  font-size: clamp(27px, 2.9vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.method__head > p {
+  max-width: 340px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  line-height: 1.95;
+}
+
+.method-card__icon {
+  display: none;
+}
+
+.method-card,
+.method-card:nth-child(2) {
+  padding-top: 21px;
+  padding-bottom: 22px;
+}
+
+.method-card h3 {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.method-card p {
+  max-width: 340px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.9;
+}
+
+.method-card__foot {
+  padding-top: 20px;
+  font-size: 8px;
+}
+
+.integrity-strip {
+  margin-top: 38px;
+}
+
+.cta-band h2 {
+  font-size: clamp(36px, 4.2vw, 56px);
+  font-weight: 500;
+}
+
+.cta-band__action p {
+  font-size: 12px;
+}
+
+/* 在触屏设备上不做悬停位移，保持列表稳定。 */
+@media (hover: none) {
+  .album-card:hover .album-name {
+    color: inherit;
+    transform: none;
+  }
+
+  .album-card.is-preview .album-name {
+    color: var(--signal-deep);
+  }
+}
